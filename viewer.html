@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عارض الملف</title>
+<style>
+:root{--teal:#0e4f4a;--gold:#a8843f;--page:#f1eee7;--ink:#221f1b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page);color:var(--ink);
+  font-family:"SF Arabic","Geeza Pro","Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;
+  padding:8px 10px;background:rgba(14,79,74,.98);color:#fdf7e8;font-size:12px;font-weight:800;
+  box-shadow:0 6px 16px rgba(6,40,37,.2)}
+.bar .ttl{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .pg{flex:0 0 auto;font-weight:700;opacity:.92;font-size:11.5px}
+.bar button{flex:0 0 auto;font:inherit;font-weight:800;color:#fdf7e8;background:rgba(255,255,255,.13);
+  border:1px solid rgba(253,247,232,.42);border-radius:9px;min-width:30px;height:30px;cursor:pointer;line-height:1;padding:0 8px}
+.bar button:active{background:rgba(255,255,255,.26)}
+.stage{padding:10px 8px 30px;display:flex;flex-direction:column;align-items:center;gap:9px}
+.page{width:100%;max-width:920px;background:#fff;border:1px solid #ddd5c7;border-radius:7px;overflow:hidden;
+  box-shadow:0 6px 16px rgba(34,31,27,.08)}
+.page img{display:block;width:100%;height:auto}
+.page.skel{height:520px;background:repeating-linear-gradient(135deg,#f7f4ee 0 12px,#f2eee6 12px 24px)}
+.hint{margin:0 0 2px;font-size:11.5px;font-weight:700;color:#7b7365}
+</style>
+</head>
+<body>
+<div class="bar">
+  <span class="ttl" id="ttl">الملف</span>
+  <span class="pg" id="pg"></span>
+  <button type="button" id="zo" aria-label="تصغير">−</button>
+  <button type="button" id="zi" aria-label="تكبير">+</button>
+</div>
+<div class="stage" id="stage"></div>
+
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  var dir=(q.get('f')||'').replace(/[^a-zA-Z0-9_\-\/]/g,'');
+  var title=q.get('t')||'الملف';
+  var embedded=q.get('e')==='1';
+  var total=parseInt(q.get('n')||'0',10);
+  document.getElementById('ttl').textContent=embedded?'':title;
+  if(embedded){
+    document.getElementById('ttl').style.display='none';
+    var bar=document.querySelector('.bar');
+    bar.style.background='#0b423d'; bar.style.boxShadow='none'; bar.style.padding='5px 10px';
+    bar.style.borderBottom='1px solid rgba(253,247,232,.14)';
+  }
+  document.title=title;
+  var stage=document.getElementById('stage'), pgLab=document.getElementById('pg');
+  var arNum=function(n){ return String(n).replace(/[0-9]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[+x];}); };
+  if(!dir||!total){ stage.innerHTML='<p class="hint">مفيش ملف محدد.</p>'; return; }
+  var zoom=1, seen=1;
+
+  function pad(n){ return ('00'+n).slice(-3); }
+  var holders=[];
+  for(var i=1;i<=total;i++){
+    var d=document.createElement('div');
+    d.className='page skel'; d.setAttribute('data-i',i);
+    stage.appendChild(d); holders.push(d);
+  }
+  pgLab.textContent='١ / '+arNum(total);
+
+  function load(el){
+    if(el.getAttribute('data-loaded')) return;
+    el.setAttribute('data-loaded','1');
+    var i=+el.getAttribute('data-i');
+    var img=document.createElement('img');
+    img.loading=(i<=3)?'eager':'lazy'; img.decoding='async'; img.alt='صفحة '+arNum(i);
+    img.src=dir+'/p-'+pad(i)+'.jpg';
+    img.style.width=(zoom*100)+'%';
+    img.addEventListener('load',function(){ el.classList.remove('skel'); });
+    img.addEventListener('error',function(){ el.classList.remove('skel'); el.innerHTML='<p class="hint">الصفحة مش متاحة.</p>'; });
+    el.appendChild(img);
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          var i=+e.target.getAttribute('data-i');
+          load(e.target);
+          if(i>seen){ seen=i; pgLab.textContent=arNum(seen)+' / '+arNum(total); }
+        }
+      });
+    },{rootMargin:'900px 0px'});
+    holders.forEach(function(h){ io.observe(h); });
+  } else {
+    holders.forEach(load);
+  }
+
+  function rezoom(){
+    holders.forEach(function(el){
+      var img=el.querySelector('img');
+      if(img) img.style.width=(zoom*100)+'%';
+    });
+  }
+  document.getElementById('zi').addEventListener('click',function(){ zoom=Math.min(2,zoom+0.25); rezoom(); });
+  document.getElementById('zo').addEventListener('click',function(){ zoom=Math.max(0.6,zoom-0.25); rezoom(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المواد الأربعة — تانية بكالوريا</title>
+<meta name="theme-color" content="#0e4f4a">
+<meta name="description" content="العربي والإنجليزي والتاريخ والبرمجة في صفحة واحدة: فيديوهات وملفات وامتحانات.">
+<style>
+:root{
+  --ink:#221f1b;--ink2:rgba(34,31,27,.74);--ink3:rgba(34,31,27,.52);
+  --hair:#e5ded1;--page:#fbf9f5;--white:#fff;--teal:#0e4f4a;--teal2:#1c5f5b;
+  --gold:#a8843f;--gold-soft:#fbf3e3;--gold-line:#ecd9b8;--muted:#f6f2ef;
+  --sans:"SF Arabic","Geeza Pro","Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,-apple-system,sans-serif;
+  --serif:"Noto Naskh Arabic","Amiri","Geeza Pro","Segoe UI",Tahoma,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;background:var(--page);color:var(--ink);font-family:var(--serif);
+  -webkit-text-size-adjust:100%}
+body{font-size:15px;line-height:1.8;padding-bottom:40px}
+.wrap{width:100%;max-width:1060px;margin:0 auto;padding:0 18px}
+h1,h2,h3,h4{font-family:var(--sans)}
+a{color:var(--teal)}
+
+/* ---------- header ---------- */
+.hero{padding:34px 0 18px;background:linear-gradient(180deg,#f4efe6,rgba(251,249,245,0))}
+.kicker{display:inline-block;font-family:var(--sans);font-size:11.5px;font-weight:800;letter-spacing:.2px;
+  color:var(--gold);background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:999px;padding:4px 12px;margin:0 0 12px}
+.hero h1{margin:0 0 8px;font-size:30px;line-height:1.25;font-weight:800;letter-spacing:-.2px}
+.hero .sub{margin:0;color:var(--ink2);font-size:14.5px;max-width:56ch}
+
+/* ---------- sticky subject nav ---------- */
+.subj-nav{position:sticky;top:0;z-index:60;background:rgba(251,249,245,.92);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
+.nav-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 18px}
+.nav-row::-webkit-scrollbar{display:none}
+.subj-tab{flex:0 0 auto;font-family:var(--sans);font-size:13px;font-weight:800;text-decoration:none;
+  color:var(--ink2);background:var(--white);border:1.5px solid var(--hair);border-radius:999px;
+  padding:8px 16px;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.subj-tab:hover{transform:translateY(-1px);border-color:var(--teal);color:var(--teal)}
+.subj-tab.is-on{background:linear-gradient(170deg,#0e4f4a,#12635c);color:#fdf7e8;border-color:#0b423d;
+  box-shadow:0 8px 18px rgba(14,79,74,.22)}
+
+/* ---------- subject card ---------- */
+main{padding-top:22px}
+.subj-card{background:var(--white);border:1px solid var(--hair);border-radius:20px;overflow:hidden;
+  margin:0 0 20px;box-shadow:0 10px 26px rgba(34,31,27,.06);scroll-margin-top:74px}
+.subj-band{display:flex;align-items:center;gap:12px;padding:16px 18px;
+  background:linear-gradient(180deg,#fdfbf7,#f7f2e9);border-bottom:1px solid var(--hair)}
+.subj-glyph{width:42px;height:42px;flex:0 0 auto;border-radius:13px;display:grid;place-items:center;
+  color:#fff;background:var(--c,#0e4f4a);box-shadow:0 8px 18px rgba(14,79,74,.18)}
+.subj-glyph svg{width:22px;height:22px}
+.subj-name{margin:0;font-size:19px;font-weight:800;line-height:1.3}
+.subj-meta{margin:2px 0 0;font-family:var(--sans);font-size:12px;font-weight:700;color:var(--ink3)}
+.subj-body{padding:16px 18px 20px}
+.subj-desc{margin:0 0 6px;color:var(--ink2);font-size:14px;max-width:70ch}
+.blk-h{display:flex;align-items:center;gap:9px;margin:22px 0 12px;font-size:14.5px;font-weight:800;color:var(--teal)}
+.blk-h::after{content:"";flex:1 1 auto;height:1px;background:var(--hair)}
+.blk-h span{font-family:var(--sans);font-size:11.5px;font-weight:800;color:var(--gold);
+  background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:999px;padding:2px 9px}
+
+/* ---------- empty state ---------- */
+.empty-box{display:flex;align-items:center;gap:13px;margin:14px 0 0;padding:16px;
+  background:repeating-linear-gradient(135deg,rgba(161,61,51,.035) 0 12px,rgba(161,61,51,.015) 12px 24px),#fdfaf8;
+  border:1.5px dashed #e0cfc9;border-radius:16px}
+.empty-ic{font-size:22px;line-height:1}
+.empty-box b{display:block;font-family:var(--sans);font-size:14px;color:#8c3b31}
+.empty-box p{margin:3px 0 0;font-size:13px;color:var(--ink3)}
+
+/* ---------- video cards ---------- */
+.vgrid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.vgrid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:700px){.vgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.vgrid-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:980px){.vgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.vgrid-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lg-card{display:flex;flex-direction:column;background:#fffdf8;border:1px solid var(--hair);border-radius:15px;
+  overflow:hidden;box-shadow:0 8px 20px rgba(6,40,37,.08);transition:transform .22s cubic-bezier(.22,.68,.24,1),box-shadow .22s ease}
+.lg-card:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(6,40,37,.14)}
+.lg-thumb{position:relative;display:block;width:100%;padding:0;border:0;background:#0b2a33;cursor:pointer;
+  aspect-ratio:16/9;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.lg-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+.lg-card:hover .lg-thumb img{transform:scale(1.04)}
+.lg-play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(4,20,22,.05),rgba(4,20,22,.42))}
+.lg-play i{width:38px;height:38px;border-radius:50%;background:rgba(14,79,74,.9);border:2px solid rgba(255,255,255,.9);
+  color:#fff;display:grid;place-items:center;font-size:12px;font-style:normal;padding-inline-start:2px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.lg-badge{position:absolute;top:7px;inset-inline-start:7px;background:rgba(255,253,248,.96);color:var(--teal);
+  font-family:var(--sans);font-size:10px;font-weight:800;border-radius:999px;padding:3px 8px;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+.lg-body{padding:9px 10px 11px;display:flex;flex-direction:column;gap:4px;flex:1 1 auto}
+.lg-title{margin:0;font-family:var(--sans);font-size:12px;font-weight:700;color:var(--ink);line-height:1.5}
+.lg-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;
+  font-family:var(--sans);font-size:10.5px;font-weight:700;color:#8b8375}
+.lg-ok{color:var(--teal);opacity:0}
+.lg-card.is-done .lg-ok{opacity:1}
+
+/* ---------- files ---------- */
+.filelist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+@media(min-width:760px){.filelist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.file-row{width:100%;display:flex;align-items:center;gap:12px;text-align:start;cursor:pointer;
+  background:#fffdf8;border:1px solid var(--hair);border-radius:14px;padding:12px 13px;font:inherit;
+  transition:transform .2s cubic-bezier(.22,.68,.24,1),box-shadow .2s ease,border-color .18s ease}
+.file-row:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(6,40,37,.1);border-color:#cfd8d4}
+.fi{flex:0 0 auto;font-family:var(--sans);font-size:10px;font-weight:800;color:#8c2f2b;background:#fdeeec;
+  border:1px solid #f0d3cf;border-radius:8px;padding:6px 8px;letter-spacing:.4px}
+.ft{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ft b{font-family:var(--sans);font-size:13.5px;font-weight:800;color:var(--ink)}
+.ft small{font-family:var(--sans);font-size:11.5px;font-weight:700;color:var(--ink3)}
+.fv{flex:0 0 auto;margin-inline-start:auto;font-family:var(--sans);font-size:11.5px;font-weight:800;
+  color:var(--teal);border:1px solid #cfe0db;background:#f1f8f6;border-radius:999px;padding:5px 11px}
+
+/* ---------- exam (same behaviour as the old site) ---------- */
+.lg-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+.lg-tab{font-family:var(--sans);font-size:12.5px;font-weight:800;border-radius:999px;padding:9px 15px;cursor:pointer;
+  border:1.5px solid #e2dbcd;background:#fbf8f2;color:#5f574c;transition:background .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease}
+.lg-tab:hover{transform:translateY(-1px)}
+.lg-tab.is-on{background:linear-gradient(170deg,#c9a15c,#a8843f);color:#231a09;border-color:#8f6f2e;box-shadow:0 8px 18px rgba(168,132,63,.28)}
+.lg-exam{max-width:660px;background:#fffdf8;border:1px solid var(--hair);border-radius:18px;padding:17px 15px 15px;
+  box-shadow:0 12px 28px rgba(34,31,27,.07)}
+.lg-exam-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--sans);
+  font-size:11.5px;font-weight:700;color:#5f574c;margin:0 0 12px}
+.lg-exam-head b{color:var(--teal)}
+.lg-q{margin:0 0 14px;font-family:var(--sans);font-size:16.5px;font-weight:700;color:var(--ink);line-height:1.75}
+.en{direction:ltr;unicode-bidi:isolate;display:inline-block;text-align:left}
+.lg-opts{display:flex;flex-direction:column;gap:9px}
+.lg-opt{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:start;
+  font-family:var(--sans);font-size:14.5px;font-weight:700;color:var(--ink);background:#fff;
+  border:1.5px solid #e8e1d4;border-radius:12px;padding:12px 14px;cursor:pointer;
+  transition:border-color .14s ease,background .14s ease,transform .14s ease}
+.lg-opt:hover:not([disabled]){border-color:var(--teal);background:#fbfdfc;transform:translateY(-1px)}
+.lg-opt[disabled]{cursor:default}
+.lg-opt.is-right{background:#e9f4f0;border-color:var(--teal);color:#0b423d}
+.lg-opt.is-wrong{background:#fdecea;border-color:#c95f5b;color:#8c2f2b}
+.lg-mark{font-size:15px;font-weight:800}
+.lg-why{margin:12px 0 0;font-family:var(--sans);font-size:12.5px;font-weight:600;line-height:1.75;color:#4a443a;
+  background:var(--muted);border-inline-start:3px solid var(--gold);border-radius:10px;padding:10px 12px}
+.lg-src{margin:6px 0 0;font-family:var(--sans);font-size:10.5px;font-weight:700;color:#9a9384}
+.lg-next{width:100%;margin-top:12px}
+.lg-res{text-align:center;padding:8px 0 4px}
+.lg-res-num{font-family:var(--sans);font-size:38px;font-weight:800;color:var(--teal);line-height:1.1}
+.lg-res-lbl{font-family:var(--sans);font-size:12.5px;font-weight:700;color:#8b8375;margin:4px 0 12px}
+.lg-res-best{font-family:var(--sans);font-size:12px;font-weight:700;color:#5f574c;margin:0 0 14px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--sans);
+  font-size:13.5px;font-weight:800;border-radius:999px;padding:11px 20px;text-decoration:none;cursor:pointer;
+  border:1.5px solid transparent;transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease}
+.btn-sm{font-size:12.5px;padding:9px 16px}
+.btn-primary{background:linear-gradient(170deg,#0e4f4a,#0a3f3b);color:#fdf7e8;border-color:#08352f;box-shadow:0 10px 22px rgba(14,79,74,.22)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 14px 26px rgba(14,79,74,.28)}
+.btn-gold{background:linear-gradient(170deg,#c9a15c,#a8843f);color:#231a09;border-color:#8f6f2e;box-shadow:0 10px 22px rgba(168,132,63,.24)}
+.btn-gold:hover{transform:translateY(-1px)}
+.btn-ghost{background:#fff;color:var(--teal);border-color:#cfe0db}
+.btn-ghost:hover{transform:translateY(-1px);border-color:var(--teal)}
+
+/* ---------- video lightbox ---------- */
+.lg-lb{position:fixed;inset:0;z-index:99999;background:rgba(3,8,10,.95);display:flex;align-items:center;
+  justify-content:center;padding:18px 14px}
+.lg-lb[hidden]{display:none}
+.lg-lb-in{width:100%;max-width:min(96vw,980px);position:relative}
+.lg-frame{width:100%;background:#000;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.16)}
+.lg-player{display:block;background:#000}
+.lg-player video{display:block;width:100%;aspect-ratio:16/9;max-height:76vh;background:#000;object-fit:contain}
+.lg-ctrl{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:8px 10px;background:#08201f;border-top:1px solid rgba(255,255,255,.1)}
+.lg-cbtn{font-family:var(--sans);font-size:12px;font-weight:800;color:#e8cf9a;background:rgba(255,255,255,.08);
+  border:1px solid rgba(232,207,154,.5);border-radius:999px;padding:7px 13px;cursor:pointer;line-height:1}
+.lg-cbtn:active{background:rgba(232,207,154,.22)}
+.lg-cbtn:disabled{opacity:.38;cursor:default}
+.lg-parts{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px 10px;background:#061a19}
+.lg-part{font-family:var(--sans);font-size:12px;font-weight:800;color:#cfe3de;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.18);border-radius:999px;min-width:34px;padding:6px 0;cursor:pointer}
+.lg-part.is-on{background:#e8cf9a;color:#0e4f4a;border-color:#e8cf9a}
+.lg-x{position:absolute;top:-44px;inset-inline-end:0;width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);color:#fff;font-size:19px;line-height:1;
+  cursor:pointer;font-family:var(--sans)}
+.lg-cap{margin:10px 0 0;text-align:center;font-family:var(--sans);font-size:13px;font-weight:700;color:#eef3f8}
+.lg-player:fullscreen,.lg-player:-webkit-full-screen{display:flex;flex-direction:column;justify-content:center;background:#000;height:100%}
+.lg-player:fullscreen video,.lg-player:-webkit-full-screen video{height:calc(100vh - 46px);max-height:none;width:100%;object-fit:contain}
+
+/* ---------- pdf viewer overlay ---------- */
+.pdf-lb{position:fixed;inset:0;z-index:99998;background:rgba(6,10,12,.94);display:flex;align-items:center;justify-content:center;padding:14px}
+.pdf-lb[hidden]{display:none}
+.pdf-in{width:100%;max-width:1000px;height:min(90vh,900px);background:#fffdf8;border-radius:16px;overflow:hidden;
+  display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.18)}
+.pdf-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;
+  background:#0e4f4a;color:#fdf7e8;font-family:var(--sans);font-size:13px;font-weight:800}
+.pdf-x{width:30px;height:30px;border-radius:50%;border:1px solid rgba(253,247,232,.45);background:rgba(255,255,255,.12);
+  color:#fdf7e8;font-size:17px;line-height:1;cursor:pointer}
+.pdf-in iframe{flex:1 1 auto;width:100%;border:0;background:#f4f1ea}
+
+/* ---------- footer ---------- */
+footer{margin:34px 0 0;padding:22px 0 0;border-top:1px solid var(--hair);text-align:center;
+  font-family:var(--sans);font-size:12px;color:var(--ink3)}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: no-preference){
+  html.js-motion .rv{opacity:0;transform:translateY(16px);
+    transition:opacity .55s cubic-bezier(.22,.68,.24,1),transform .55s cubic-bezier(.22,.68,.24,1);
+    transition-delay:var(--rv-d,0ms)}
+  html.js-motion .rv.in{opacity:1;transform:none}
+  .btn:active{transform:translateY(1px) scale(.99)}
+}
+@media (prefers-reduced-motion: reduce){html.js-motion .rv{opacity:1!important;transform:none!important}}
+
+@media(max-width:430px){
+  .subj-tab{font-size:12px;padding:7px 11px}
+  .nav-row{gap:6px;padding:9px 12px}
+  .vgrid.vgrid-3{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .hero h1{font-size:24px}
+  .subj-body{padding:14px 14px 18px}
+  .subj-band{padding:14px}
+  .vgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .lg-title{font-size:11px}
+  .lg-cbtn{font-size:11.5px;padding:7px 11px}
+  .lg-frame{border-radius:12px}
+  .lg-exam{padding:14px 12px}
+  .lg-q{font-size:15.5px}
+}
+</style>
+<link rel="stylesheet" href="vendor/plyr.css">
+<style>
+:root{--plyr-color-main:#0e4f4a;--plyr-video-background:#000;--plyr-video-control-color:#fdf7e8;
+  --plyr-video-control-color-hover:#fff;--plyr-video-control-background-hover:rgba(14,79,74,.9);
+  --plyr-control-radius:10px;--plyr-font-family:"SF Arabic","Geeza Pro","Segoe UI",Tahoma,sans-serif;
+  --plyr-font-size-small:12px;--plyr-font-size-base:13px}
+.lg-player .plyr{border-radius:0}
+.lg-player .plyr__control--overlaid{background:rgba(14,79,74,.92);border:2px solid rgba(255,255,255,.85);padding:16px}
+.lg-player .plyr__control--overlaid:hover{background:#0e4f4a}
+.lg-player .plyr__menu__container{font-family:var(--sans)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">تانية بكالوريا · هندسة وعلوم حاسب</span>
+    <h1>المواد الأربعة في مكان واحد</h1>
+    <p class="sub">اختار المادة من فوق، شوف الفيديوهات والملفات جوه الصفحة، وامتحن نفسك على طول.</p>
+  </div>
+</header>
+
+<nav class="subj-nav" aria-label="المواد">
+  <div class="wrap nav-row">
+    <a class="subj-tab is-on" href="#subj-arabic">اللغة العربية</a>
+    <a class="subj-tab" href="#subj-english">اللغة الإنجليزية</a>
+    <a class="subj-tab" href="#subj-history">التاريخ</a>
+    <a class="subj-tab" href="#subj-programming">البرمجة</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ================= العربية ================= -->
+  <article class="subj-card" id="subj-arabic" style="--c:#a13d33">
+    <div class="subj-band">
+      <span class="subj-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19c3 0 4-2 4-5V6"/><path d="M8 6h9"/><path d="M12 19h8"/><path d="M16 19v-4a3 3 0 0 1 3-3"/></svg></span>
+      <div><h2 class="subj-name">اللغة العربية</h2><p class="subj-meta">الملفات لسه في الطريق</p></div>
+    </div>
+    <div class="subj-body">
+      <p class="subj-desc">الخانة جاهزة ومستنية الملفات. أول ما الفيديوهات والملفات تيجي هتتحط هنا على طول.</p>
+      <div class="empty-box">
+        <span class="empty-ic" aria-hidden="true">⏳</span>
+        <div>
+          <b>الملفات لسه في الطريق</b>
+          <p>مفيش فيديوهات ولا ملفات للعربي لحد دلوقتي.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ================= الإنجليزية ================= -->
+  <article class="subj-card" id="subj-english" style="--c:#24557f">
+    <div class="subj-band">
+      <span class="subj-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10l2 2.5h6.5A1.5 1.5 0 0 1 20 8v10.5A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5Z"/><path d="M8 12h8M8 15.5h5"/></svg></span>
+      <div><h2 class="subj-name">اللغة الإنجليزية</h2><p class="subj-meta">فيديو + امتحان ٥٠ سؤال</p></div>
+    </div>
+    <div class="subj-body">
+      <p class="subj-desc">فيديو الخريطة الذهنية للمضارع التام، وتحته امتحان ٥٠ سؤال على ٣ مستويات: سؤال في الشاشة، تصحيح فوري بسبب قصير، وفي الآخر نتيجتك.</p>
+
+      <h3 class="blk-h">الفيديو <span>١</span></h3>
+      <div class="vgrid-3 vgrid">
+        <article class="lg-card" data-n="11" data-unit="pp" data-part="فيديو الدرس" data-title="الخريطة الذهنية — المضارع التام">
+          <button class="lg-thumb" type="button" aria-label="الخريطة الذهنية — المضارع التام">
+            <img src="assets/poster/pp.jpg" alt="" loading="lazy" decoding="async">
+            <span class="lg-play" aria-hidden="true"><i>&#9654;</i></span>
+            <span class="lg-badge">٢:٥٧</span>
+          </button>
+          <div class="lg-body">
+            <h4 class="lg-title">الخريطة الذهنية — المضارع التام</h4>
+            <div class="lg-meta"><span>٢:٥٧</span><span class="lg-ok">تم &#10003;</span></div>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="blk-h">الامتحان <span>٥٠ سؤال</span></h3>
+      <div class="lg-tabs" role="tablist" aria-label="مستويات الامتحان">
+        <button class="lg-tab is-on" type="button" role="tab" data-lvl="1" aria-selected="true">المستوى ١ — سهل</button>
+        <button class="lg-tab" type="button" role="tab" data-lvl="2" aria-selected="false">المستوى ٢ — متوسط</button>
+        <button class="lg-tab" type="button" role="tab" data-lvl="3" aria-selected="false">المستوى ٣ — صعب</button>
+      </div>
+      <div class="lg-exam" id="lgExam" role="tabpanel" aria-live="polite"></div>
+
+      <h3 class="blk-h">الملفات <span>قريب</span></h3>
+      <div class="empty-box">
+        <span class="empty-ic" aria-hidden="true">⏳</span>
+        <div>
+          <b>مفيش ملفات إنجليزي لحد دلوقتي</b>
+          <p>أول ما تنزل ملفات الإنجليزي هتظهر هنا وتتفتح جوه الصفحة.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ================= التاريخ ================= -->
+  <article class="subj-card" id="subj-history" style="--c:#8a6a2a">
+    <div class="subj-band">
+      <span class="subj-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V7l8-4 8 4v13"/><path d="M4 20h16M8 20v-7h8v7M12 3v6"/></svg></span>
+      <div><h2 class="subj-name">التاريخ</h2><p class="subj-meta">ملفين · ١١٧ صفحة</p></div>
+    </div>
+    <div class="subj-body">
+      <p class="subj-desc">شرح التاريخ الوطني للوحدة الأولى والثانية كامل، وورقة الحل لأسئلة كتاب الوزارة (١٣٤ سؤال بنموذج إجابة).</p>
+      <h3 class="blk-h">الملفات <span>٢</span></h3>
+      <ul class="filelist">
+        <li><button class="file-row" type="button" data-dir="files/history-sharh" data-n="34" data-title="شرح التاريخ الوطني — ٣٤ صفحة">
+          <span class="fi">PDF</span>
+          <span class="ft"><b>شرح التاريخ الوطني</b><small>٣٤ صفحة · الوحدة الأولى والثانية</small></span>
+          <span class="fv">اعرض</span>
+        </button></li>
+        <li><button class="file-row" type="button" data-dir="files/history-hal" data-n="83" data-title="ورقة الحل — ٨٣ صفحة">
+          <span class="fi">PDF</span>
+          <span class="ft"><b>ورقة الحل</b><small>١٣٤ سؤال من كتاب الوزارة · ٨٣ صفحة</small></span>
+          <span class="fv">اعرض</span>
+        </button></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ================= البرمجة ================= -->
+  <article class="subj-card" id="subj-programming" style="--c:#0e4f4a">
+    <div class="subj-band">
+      <span class="subj-glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8 5 12l4 4M15 8l4 4-4 4"/></svg></span>
+      <div><h2 class="subj-name">البرمجة</h2><p class="subj-meta">١٠ فيديوهات · ٤ ملفات · امتحان</p></div>
+    </div>
+    <div class="subj-body">
+      <p class="subj-desc">مراجعة منهج البرمجة كله بالفيديوهات، ملفات المراجعة والإجابات، وامتحان تفاعلي تجرب نفسك فيه.</p>
+
+      <h3 class="blk-h">الوحدة ١ <span>٧ أجزاء</span></h3>
+      <div class="vgrid">
+        <article class="lg-card" data-n="1" data-unit="u1" data-part="الجزء ١ من ٧" data-title="مراجعة منهج البرمجة — الوحدة ١">
+          <button class="lg-thumb" type="button" aria-label="الوحدة ١ — الجزء ١">
+            <img src="assets/poster/1.jpg" alt="" loading="lazy" decoding="async">
+            <span class="lg-play" aria-hidden="true"><i>&#9654;</i></span>
+            <span class="lg-badge">١ / ٧</span>
+          </button>
+          <div class="lg-body"><h4 class="lg-title">الوحدة ١ — الجزء ١</h4><div class="lg-meta"><span>الجزء ١ من ٧</span><span class="lg-ok">تم &#10003;</span></div></div>
+        </article>
+        <article class="lg-card" data-n="2" data-unit="u1" data-part="الجزء ٢ من ٧" data-title="مراجعة منهج البرمجة — الوحدة ١">
+          <button class="lg-thumb" type="button" aria-label="الوحدة ١ — الجزء ٢">
+            <img src="assets/poster/2.jpg" alt="" loading="lazy" decoding="async">
+            <span class="lg-play" aria-hidden="true"><i>&#9654;</i></span>
+            <span class="lg-badge">٢ / ٧</span>
+          </button>
+          <div class="lg-body"><h4 class="lg-title">الوحدة ١ — الجزء ٢</h4><div class="lg-meta"><span>الجزء ٢ من ٧</span><span class="lg-ok">تم &#10003;</span></div></div>
+        </article>
+        <article class="lg-card" data-n="3" data-unit="u1" data-part="الجزء ٣ من ٧" data-title="مراجعة منهج البرمجة — الوحدة ١">
+          <button class="lg-thumb" type="button" aria-label="الوحدة ١ — الجزء ٣">
+            <img src="assets/poster/3.jpg" alt="" loading="lazy" decoding="async">
+            <span class="lg-play" aria-hidden="true"><i>&#9654;</i></span>
+            <span class="lg-badge">٣ / ٧</span>
+          </button>
+          <div class="lg-body"><h4 class="lg-title">الوحدة ١ — الجزء ٣</h4><div class="lg-meta"><span>الجزء ٣ من ٧</span><span class="lg-ok">تم &#10003;</span></div></div>
+        </article>
+        <article class="lg-card" data-n="4" data-unit="u1" data-part="الجزء ٤ من ٧" data-title="مراجعة منهج البرمجة — الوحدة ١">
+          <button class="lg-thumb" type="button" aria-label="الوحدة ١ — الجزء ٤">
+            <img src="assets/poster/4.jpg" alt="" loading="lazy" decoding="async">
+            <span class="lg-play" aria-hidden="true"><i>&#9654;</i></span>
+            <span class="lg-badge">٤ / ٧</span>
+          </button>
+          <div class="lg-body"><h4 class="lg-title">الوحدة ١ — الجزء ٤</h4><div class="lg-meta"><span>الجزء ٤ من ٧</span><span class="lg-ok">تم &#10003;</span></div></div>
+        </article>
+        <article class="lg-card" data-n="5" data-unit="u1" data-part="الجزء ٥ من ٧" data-title="مراجعة منهج البرمجة — الوحدة ١">
+          <button class="lg-thumb" type="button" aria-label="الوحدة ١ — الجزء ٥">
+            <img src="assets/poster/5.jpg" alt="" loading="lazy" decoding="async">
+            <span class="lg-play" aria-hidden="true"><i>&#9654;</i></span>
+            <span class="lg-badge">٥ / ٧</span>
+          </button>
+          <div class="lg-body"><h4 class="lg-title">الوحدة ١ — الجزء ٥</h4><div class="lg-meta"><span>الجزء ٥ من ٧</span><span class="lg-ok">تم &#10003;</span></div></div>
+        </article>
+        <article class="lg-card" data-n="6" data-unit="u1" data-part="الجزء ٦ من ٧" data-title="مراجعة منهج البرمجة — الوحدة ١">
+          <button class="lg-thumb" type="button" aria-label="الوحدة ١ — الجزء ٦">
+            <img src="assets/poster/6.jpg" alt="" loading="lazy" decoding="async">
+            <span class="lg-play" aria-hidden="true"><i>&#9654;</i></span>
+            <span class="lg-badge">٦ / ٧</span>
+          </button>
+          <div class="lg-body"><h4 class="lg-title">الوحدة ١ — الجزء ٦</h4><div class="lg-meta"><span>الجزء ٦ من ٧</span><span class="lg-ok">تم &#10003;</span></div></div>
+        </article>
+        <article class="lg-card" data-n="7" data-unit="u1" data-part="الجزء ٧ من ٧" data-title="مراجعة منهج البرمجة — الوحدة ١">
+          <button class="lg-thumb" type="button" aria-label="الوحدة ١ — الجزء ٧">
+            <img src="assets/poster/7.jpg" alt="" loading="lazy" decoding="async">
+            <span class="lg-play" aria-hidden="true"><i>&#9654;</i></span>
+            <span class="lg-badge">٧ / ٧</span>
+          </button>
+          <div class="lg-body"><h4 class="lg-title">الوحدة ١ — الجزء ٧</h4><div class="lg-meta"><span>الجزء ٧ من ٧</span><span class="lg-ok">تم &#10003;</span></div></div>
+        </article>
+      </div>
+
+      <h3 class="blk-h">الوحدتين ٢ و٣ <span>فيديو لكل وحدة</span></h3>
+      <div class="vgrid-3 vgrid">
+        <article class="lg-card" data-n="8" data-unit="u2" data-part="الوحدة كاملة" data-title="مراجعة منهج البرمجة — الوحدة ٢">
+          <button class="lg-thumb" type="button" aria-label="مراجعة الوحدة ٢">
+            <img src="assets/poster/12.jpg" alt="" loading="lazy" decoding="async">
+            <span class="lg-play" aria-hidden="true"><i>&#9654;</i></span>
+            <span class="lg-badge">الوحدة ٢</span>
+          </button>
+          <div class="lg-body"><h4 class="lg-title">مراجعة الوحدة ٢</h4><div class="lg-meta"><span>الوحدة كاملة</span><span class="lg-ok">تم &#10003;</span></div></div>
+        </article>
+        <article class="lg-card" data-n="9" data-unit="u3" data-part="الوحدة كاملة" data-title="مراجعة منهج البرمجة — الوحدة ٣">
+          <button class="lg-thumb" type="button" aria-label="مراجعة الوحدة ٣">
+            <img src="assets/poster/19.jpg" alt="" loading="lazy" decoding="async">
+            <span class="lg-play" aria-hidden="true"><i>&#9654;</i></span>
+            <span class="lg-badge">الوحدة ٣</span>
+          </button>
+          <div class="lg-body"><h4 class="lg-title">مراجعة الوحدة ٣</h4><div class="lg-meta"><span>الوحدة كاملة</span><span class="lg-ok">تم &#10003;</span></div></div>
+        </article>
+      </div>
+
+      <h3 class="blk-h">الوحدة ٤ <span>فيديو + مراجعة</span></h3>
+      <div class="vgrid-3 vgrid">
+        <article class="lg-card" data-n="10" data-unit="u4" data-part="الوحدة كاملة" data-title="مراجعة منهج البرمجة — الوحدة ٤">
+          <button class="lg-thumb" type="button" aria-label="مراجعة الوحدة ٤">
+            <img src="assets/poster/26.jpg" alt="" loading="lazy" decoding="async">
+            <span class="lg-play" aria-hidden="true"><i>&#9654;</i></span>
+            <span class="lg-badge">الوحدة ٤</span>
+          </button>
+          <div class="lg-body"><h4 class="lg-title">مراجعة الوحدة ٤</h4><div class="lg-meta"><span>الوحدة كاملة</span><span class="lg-ok">تم &#10003;</span></div></div>
+        </article>
+      </div>
+      <ul class="filelist" style="margin-top:12px">
+        <li><button class="file-row" type="button" data-dir="files/prog-unit4-review" data-n="12" data-title="مراجعة الوحدة الرابعة — ١٢ صفحة">
+          <span class="fi">PDF</span>
+          <span class="ft"><b>مراجعة الوحدة الرابعة</b><small>١٢ صفحة</small></span>
+          <span class="fv">اعرض</span>
+        </button></li>
+      </ul>
+
+      <h3 class="blk-h">الملفات <span>٤</span></h3>
+      <ul class="filelist">
+        <li><button class="file-row" type="button" data-dir="files/prog-full-answers" data-n="3" data-title="الامتحان الشامل — نموذج الإجابة">
+          <span class="fi">PDF</span>
+          <span class="ft"><b>الامتحان الشامل — الإجابات</b><small>٣ صفحات</small></span>
+          <span class="fv">اعرض</span>
+        </button></li>
+        <li><button class="file-row" type="button" data-dir="files/prog-review-90min" data-n="5" data-title="مراجعة ٩٠ دقيقة">
+          <span class="fi">PDF</span>
+          <span class="ft"><b>مراجعة ٩٠ دقيقة</b><small>٥ صفحات</small></span>
+          <span class="fv">اعرض</span>
+        </button></li>
+        <li><button class="file-row" type="button" data-dir="files/prog-cyber-answers" data-n="4" data-title="امتحان الأمن السيبراني — الإجابات">
+          <span class="fi">PDF</span>
+          <span class="ft"><b>امتحان الأمن السيبراني — الإجابات</b><small>٤ صفحات</small></span>
+          <span class="fv">اعرض</span>
+        </button></li>
+        <li><button class="file-row" type="button" data-dir="files/prog-webapps-answers" data-n="3" data-title="امتحان تطبيقات الويب — الإجابات">
+          <span class="fi">PDF</span>
+          <span class="ft"><b>امتحان تطبيقات الويب — الإجابات</b><small>٣ صفحات</small></span>
+          <span class="fv">اعرض</span>
+        </button></li>
+      </ul>
+
+      <h3 class="blk-h">الامتحان التفاعلي <span>برمجة</span></h3>
+      <p class="subj-desc">امتحان متوقع على منهج البرمجة — تجاوب سؤال سؤال وتشوف التصحيح.</p>
+      <a class="btn btn-gold" href="programming-exam/" target="_blank" rel="noopener">افتح الامتحان التفاعلي</a>
+    </div>
+  </article>
+
+</main>
+
+<footer>
+  <div class="wrap">الفيديوهات والملفات بتتفتح جوه الصفحة · تانية بكالوريا ٢٠٢٦</div>
+</footer>
+
+<!-- video lightbox -->
+<div class="lg-lb" id="lgLb" hidden>
+  <div class="lg-lb-in">
+    <button class="lg-x" id="lgX" type="button" aria-label="إغلاق">×</button>
+    <div class="lg-frame" id="lgFrame"></div>
+    <p class="lg-cap" id="lgCap"></p>
+  </div>
+</div>
+
+<!-- pdf overlay -->
+<div class="pdf-lb" id="pdfLb" hidden>
+  <div class="pdf-in">
+    <div class="pdf-bar">
+      <b id="pdfTitle">الملف</b>
+      <button class="pdf-x" id="pdfX" type="button" aria-label="إغلاق">×</button>
+    </div>
+    <iframe id="pdfFrame" title="عارض الملفات" src="about:blank"></iframe>
+  </div>
+</div>
+
+<script src="vendor/plyr.js"></script>
+<script>
+(function(){
+  /* ---------- motion: scroll reveal (same feel as the old site) ---------- */
+  var d=document.documentElement;
+  if('IntersectionObserver' in window){
+    d.classList.add('js-motion');
+    var sel=['.hero .kicker','.hero h1','.hero .sub','.subj-card','.blk-h','.file-row','.lg-card','.empty-box','footer .wrap'].join(',');
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{rootMargin:'0px 0px -4% 0px',threshold:0.01});
+    [].slice.call(document.querySelectorAll(sel)).forEach(function(el,i){
+      el.classList.add('rv');
+      var p=el.parentElement, sibs=p?[].slice.call(p.children).filter(function(c){return c.classList&&c.classList.contains('rv');}):[];
+      var k=sibs.indexOf(el); if(k<0) k=0;
+      el.style.setProperty('--rv-d',Math.min(k,4)*60+'ms');
+      io.observe(el);
+    });
+    /* safety: if the observer never reports (odd browsers/embeds), show everything */
+    setTimeout(function(){
+      if(!document.querySelector('.rv.in')){
+        [].slice.call(document.querySelectorAll('.rv')).forEach(function(el){ el.classList.add('in'); });
+      }
+    },2200);
+  }
+
+  /* ---------- sticky nav: smooth scroll + scrollspy ---------- */
+  var tabs=[].slice.call(document.querySelectorAll('.subj-tab'));
+  var secs=tabs.map(function(t){ return document.querySelector(t.getAttribute('href')); });
+  function setActive(id){
+    tabs.forEach(function(t){ var on=t.getAttribute('href')==='#'+id;
+      t.classList.toggle('is-on',on); t.setAttribute('aria-current',on?'true':'false'); });
+  }
+  if('IntersectionObserver' in window){
+    var spy=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ setActive(e.target.id); } });
+    },{rootMargin:'-45% 0px -50% 0px',threshold:0});
+    secs.forEach(function(s){ if(s) spy.observe(s); });
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(ev){
+      var s=document.querySelector(t.getAttribute('href'));
+      if(!s) return;
+      ev.preventDefault();
+      s.scrollIntoView({behavior:'smooth',block:'start'});
+      setActive(s.id);
+    });
+  });
+
+  /* ---------- videos (Plyr player) ---------- */
+  var VID_BASE='https://longgame38.github.io/longgame-videos/';
+  var VIDEOS={
+    '1':{unit:'u1',part:'الجزء ١ من ٧',title:'مراجعة منهج البرمجة — الوحدة ١',file:'unit1_1',poster:'assets/poster/1.jpg'},
+    '2':{unit:'u1',part:'الجزء ٢ من ٧',title:'مراجعة منهج البرمجة — الوحدة ١',file:'unit1_2',poster:'assets/poster/2.jpg'},
+    '3':{unit:'u1',part:'الجزء ٣ من ٧',title:'مراجعة منهج البرمجة — الوحدة ١',file:'unit1_3',poster:'assets/poster/3.jpg'},
+    '4':{unit:'u1',part:'الجزء ٤ من ٧',title:'مراجعة منهج البرمجة — الوحدة ١',file:'unit1_4',poster:'assets/poster/4.jpg'},
+    '5':{unit:'u1',part:'الجزء ٥ من ٧',title:'مراجعة منهج البرمجة — الوحدة ١',file:'unit1_5',poster:'assets/poster/5.jpg'},
+    '6':{unit:'u1',part:'الجزء ٦ من ٧',title:'مراجعة منهج البرمجة — الوحدة ١',file:'unit1_6',poster:'assets/poster/6.jpg'},
+    '7':{unit:'u1',part:'الجزء ٧ من ٧',title:'مراجعة منهج البرمجة — الوحدة ١',file:'unit1_7',poster:'assets/poster/7.jpg'},
+    '8':{unit:'u2',part:'الوحدة كاملة',title:'مراجعة منهج البرمجة — الوحدة ٢',file:'unit2',poster:'assets/poster/12.jpg'},
+    '9':{unit:'u3',part:'الوحدة كاملة',title:'مراجعة منهج البرمجة — الوحدة ٣',file:'unit3',poster:'assets/poster/19.jpg'},
+    '10':{unit:'u4',part:'الوحدة كاملة',title:'مراجعة منهج البرمجة — الوحدة ٤',file:'unit4',poster:'assets/poster/26.jpg'},
+    '11':{unit:'pp',part:'فيديو الدرس',title:'الخريطة الذهنية — المضارع التام',file:'pp_present_perfect',poster:'assets/poster/pp.jpg'}
+  };
+  var KEY='lg-watch-done';
+  function doneList(){ try{ return JSON.parse(localStorage.getItem(KEY)||'[]'); }catch(e){ return []; } }
+  function saveList(a){ try{ localStorage.setItem(KEY,JSON.stringify(a)); }catch(e){} }
+  function arNum(n){ return String(n).replace(/[0-9]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[+x];}); }
+  var cards=[].slice.call(document.querySelectorAll('.lg-card[data-n]'));
+  function paintDone(){
+    var dn=doneList();
+    cards.forEach(function(c){ c.classList.toggle('is-done', dn.indexOf(c.getAttribute('data-n'))>-1); });
+  }
+  paintDone();
+  var lb=document.getElementById('lgLb'), frame=document.getElementById('lgFrame'),
+      cap=document.getElementById('lgCap'), xbtn=document.getElementById('lgX');
+  var curList=[], curIdx=0, player=null;
+
+  function markDone(card){
+    var dn=doneList(), n=card.getAttribute('data-n');
+    if(dn.indexOf(n)<0){ dn.push(n); saveList(dn); paintDone(); }
+  }
+  function partBtns(){
+    if(!partsBox) return;
+    [].slice.call(partsBox.querySelectorAll('.lg-part')).forEach(function(b){
+      b.classList.toggle('is-on', b.getAttribute('data-i')===String(curIdx));
+    });
+  }
+  var partsBox=null;
+  function loadPart(i,autoplay){
+    if(!curList.length) return;
+    curIdx=Math.max(0,Math.min(i,curList.length-1));
+    var c=curList[curIdx], v=VIDEOS[c.getAttribute('data-n')];
+    if(!player||!v) return;
+    player.source={type:'video',title:v.title,
+      sources:[{src:VID_BASE+v.file+'.mp4',type:'video/mp4'}],
+      poster:v.poster};
+    cap.textContent=v.part+' — '+v.title;
+    partBtns();
+    var prev=document.getElementById('lgPrev'), next=document.getElementById('lgNext');
+    if(prev) prev.disabled=(curIdx===0);
+    if(next) next.disabled=(curIdx===curList.length-1);
+    markDone(c);
+    if(autoplay){ var pr=player.play(); if(pr&&pr.catch) pr.catch(function(){}); }
+  }
+  function openCard(card){
+    var n=card.getAttribute('data-n'), v=VIDEOS[n];
+    if(!v) return;
+    curList=cards.filter(function(c){ var vv=VIDEOS[c.getAttribute('data-n')]; return vv&&vv.unit===v.unit; });
+    curIdx=Math.max(0,curList.indexOf(card));
+    var multi=curList.length>1;
+    frame.innerHTML='<div class="lg-player"><video id="lgVideo" playsinline></video></div>'
+      +'<div class="lg-ctrl">'
+      +(multi?'<button class="lg-cbtn" id="lgPrev" type="button">السابق</button><button class="lg-cbtn" id="lgNext" type="button">التالي</button>':'')
+      +'</div>'
+      +(multi?'<div class="lg-parts" id="lgParts">'+curList.map(function(c,i){ return '<button class="lg-part" type="button" data-i="'+i+'">'+arNum(i+1)+'</button>'; }).join('')+'</div>':'');
+    partsBox=document.getElementById('lgParts');
+    player=new Plyr('#lgVideo',{
+      controls:['play-large','play','progress','current-time','mute','volume','settings','fullscreen'],
+      settings:['speed'],
+      speed:{selected:1,options:[0.75,1,1.25,1.5,1.75,2]},
+      ratio:'16:9',
+      keyboard:{focused:true,global:false},
+      tooltips:{controls:true,seek:true},
+      disableContextMenu:true,
+      hideControls:true,
+      clickToPlay:true,
+      storage:{enabled:false}
+    });
+    player.on('ended',function(){ if(curIdx<curList.length-1) loadPart(curIdx+1,true); });
+    var pv=document.getElementById('lgPrev'), nx=document.getElementById('lgNext');
+    if(pv) pv.addEventListener('click',function(){ loadPart(curIdx-1,true); });
+    if(nx) nx.addEventListener('click',function(){ loadPart(curIdx+1,true); });
+    if(partsBox) partsBox.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('.lg-part'):null;
+      if(b) loadPart(parseInt(b.getAttribute('data-i'),10),true);
+    });
+    lb.hidden=false;
+    document.body.style.overflow='hidden';
+    loadPart(curIdx,true);
+    if(xbtn) xbtn.focus();
+  }
+  function closeLb(){
+    if(player){ try{ player.pause(); }catch(e){} try{ player.destroy(); }catch(e){} player=null; }
+    lb.hidden=true; frame.innerHTML=''; document.body.style.overflow=''; partsBox=null;
+  }
+  cards.forEach(function(c){
+    var t=c.querySelector('.lg-thumb');
+    if(t) t.addEventListener('click',function(){ openCard(c); });
+    c.addEventListener('contextmenu',function(e){ e.preventDefault(); });
+  });
+  if(xbtn) xbtn.addEventListener('click',closeLb);
+  lb.addEventListener('click',function(e){ if(e.target===lb) closeLb(); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      if(!lb.hidden) closeLb();
+      if(!pdfLb.hidden) closePdf();
+    }
+    if(!lb.hidden&&curList.length>1){
+      if(e.key==='ArrowRight') loadPart(curIdx+1,true);
+      if(e.key==='ArrowLeft') loadPart(curIdx-1,true);
+    }
+  });
+
+  /* ---------- pdf viewer ---------- */
+  var pdfLb=document.getElementById('pdfLb'), pdfFrame=document.getElementById('pdfFrame'),
+      pdfTitle=document.getElementById('pdfTitle'), pdfX=document.getElementById('pdfX');
+  function openPdf(dir,title,n){
+    pdfTitle.textContent=title||'الملف';
+    pdfFrame.src='viewer.html?f='+encodeURIComponent(dir)+'&n='+encodeURIComponent(n)+'&e=1&t='+encodeURIComponent(title||'');
+    pdfLb.hidden=false;
+    document.body.style.overflow='hidden';
+  }
+  function closePdf(){
+    pdfLb.hidden=true; pdfFrame.src='about:blank'; document.body.style.overflow='';
+  }
+  [].slice.call(document.querySelectorAll('.file-row[data-dir]')).forEach(function(b){
+    b.addEventListener('click',function(){
+      openPdf(b.getAttribute('data-dir'), b.getAttribute('data-title'), b.getAttribute('data-n'));
+    });
+  });
+  if(pdfX) pdfX.addEventListener('click',closePdf);
+  pdfLb.addEventListener('click',function(e){ if(e.target===pdfLb) closePdf(); });
+})();
+</script>
+
+<script id="exam-js">
+(function(){
+  function arNum(n){ return String(n).replace(/[0-9]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[+x];}); }
+  var LEVELS={"1":{"name":"المستوى ١ — سهل","sub":"اختَر التصريف الصح","qs":[{"q":"I ___ my homework already.","o":["have finished","has finished","finish"],"a":0,"w":"مع I بنستخدم have + التصريف التالت finished، و already بتيجي بين have والفعل.","src":"British Council – Present perfect"},{"q":"She ___ her keys.","o":["have lost","has lost","has lose"],"a":1,"w":"She مفرد → has، والفعل بعدها التصريف التالت lost.","src":"Murphy – English Grammar in Use (Present perfect units)"},{"q":"They ___ in Cairo since 2019.","o":["have lived","has lived","live"],"a":0,"w":"since بتيجي مع نقطة بداية (2019)، و They → have + lived.","src":"British Council – Present perfect"},{"q":"He ___ to the gym three times this week.","o":["has been","have been","was"],"a":0,"w":"this week لسه مكملة، فبنستخدم المضارع التام، و He → has been.","src":"Cambridge Grammar – Present perfect"},{"q":"We ___ this film before.","o":["have seen","has seen","saw"],"a":0,"w":"before مع تجربة في الماضي من غير وقت محدد → مضارع تام.","src":"Murphy – English Grammar in Use (Present perfect units)"},{"q":"___ you ever eaten sushi?","o":["Have","Has","Did"],"a":0,"w":"السؤال بـ ever مع you بيبدأ بـ Have + التصريف التالت eaten.","src":"British Council – Present perfect"},{"q":"It ___ raining now.","o":["has stopped","have stopped","has stop"],"a":0,"w":"It → has، وبعدها التصريف التالت stopped.","src":"Murphy – English Grammar in Use (Present perfect units)"},{"q":"My parents ___ arrived.","o":["have","has","is"],"a":0,"w":"parents جمع → have + arrived.","src":"Murphy – English Grammar in Use (Present perfect units)"},{"q":"I haven't finished the book ___.","o":["yet","already","just"],"a":0,"w":"yet بتيجي في آخر الجملة المنفية ومعناها «لسه».","src":"Cambridge Grammar – Present perfect"},{"q":"She has ___ finished — she finished it a minute ago.","o":["just","yet","ever"],"a":0,"w":"just معناها حصل دلوقتي قريب، وبتيجي بين has والفعل.","src":"British Council – Present perfect"},{"q":"He has lived here ___ ten years.","o":["for","since","from"],"a":0,"w":"for + مدة زمنية (ten years).","src":"Cambridge Grammar – Present perfect"},{"q":"We have known each other ___ 2015.","o":["since","for","ago"],"a":0,"w":"since + نقطة بداية في الزمن (2015)، و ago بتيجي مع الماضي البسيط بس.","src":"Cambridge Grammar – Present perfect: typical errors"},{"q":"I have ___ been to London — this is my first time here.","o":["never","ever","already"],"a":0,"w":"never = ولا مرة. و already مستبعدة لأن دي أول مرة.","src":"British Council – Present perfect"},{"q":"This is the first time I ___ a horse.","o":["have ridden","has ridden","rode"],"a":0,"w":"بعد It's the first time بنستخدم المضارع التام، و I → have + ridden.","src":"Murphy – English Grammar in Use (Present perfect units)"},{"q":"She has ___ her homework, so she can go out.","o":["done","did","do"],"a":0,"w":"بعد has بنستخدم التصريف التالت: do → done.","src":"Murphy – English Grammar in Use (Present perfect units)"}]},"2":{"name":"المستوى ٢ — متوسط","sub":"ماضي بسيط ولا مضارع تام؟","qs":[{"q":"I ___ my homework yesterday.","o":["finished","have finished","have finish"],"a":0,"w":"yesterday وقت ماضي محدد → ماضي بسيط، ومينفعش مع المضارع التام.","src":"Cambridge Grammar – Present perfect: typical errors"},{"q":"She ___ from university in 2020.","o":["graduated","has graduated","graduates"],"a":0,"w":"in 2020 سنة ماضية محددة → ماضي بسيط.","src":"Cambridge Grammar – Present perfect: typical errors"},{"q":"I ___ three letters so far this morning.","o":["have written","wrote","write"],"a":0,"w":"so far معناها «لحد دلوقتي» → مضارع تام، و write → written.","src":"British Council – Present perfect"},{"q":"He ___ to London last year.","o":["went","has gone","has been"],"a":0,"w":"last year وقت ماضي → ماضي بسيط went.","src":"Cambridge Grammar – Present perfect: typical errors"},{"q":"I can't open the door because I ___ my keys.","o":["have lost","lost","lose"],"a":0,"w":"النتيجة موجودة دلوقتي (مش قادر أفتح) → مضارع تام.","src":"Murphy – English Grammar in Use (Present perfect units)"},{"q":"They ___ here since morning.","o":["have been","were","are"],"a":0,"w":"since morning بداية في الماضي ومستمرة لحد الآن → have been.","src":"British Council – Present perfect"},{"q":"She hasn't arrived ___.","o":["yet","already","just"],"a":0,"w":"في النفي بنستخدم yet في آخر الجملة.","src":"Cambridge Grammar – Present perfect"},{"q":"___ you finished your project yet?","o":["Have","Has","Did"],"a":0,"w":"مع yet بنستخدم المضارع التام، و you → Have.","src":"British Council – Present perfect"},{"q":"I have ___ finished, so I can help you now.","o":["already","yet","ago"],"a":0,"w":"already في الإثبات معناها «خلصت خلاص»، وبين have والفعل.","src":"Murphy – English Grammar in Use (Present perfect units)"},{"q":"We have been friends ___ we were children.","o":["since","for","during"],"a":0,"w":"since بتيجي مع جملة أو نقطة بداية: since we were children.","src":"Cambridge Grammar – Present perfect"},{"q":"He has worked here ___ five years.","o":["for","since","in"],"a":0,"w":"for + مدة (five years).","src":"Cambridge Grammar – Present perfect"},{"q":"Did you ___ the news this morning?","o":["hear","heard","have heard"],"a":0,"w":"بعد did بنستخدم المصدر hear، والزمن كله ماضي بسيط.","src":"Murphy – English Grammar in Use (Present perfect units)"},{"q":"I ___ to Alexandria twice this year.","o":["have been","have gone","am going"],"a":0,"w":"twice this year فترة مكملة → have been (رحت ورجعت).","src":"British Council – Present perfect"},{"q":"It's the first time she ___ such a difficult exam.","o":["has taken","took","takes"],"a":0,"w":"It's the first time + مضارع تام، و she → has taken.","src":"Murphy – English Grammar in Use (Present perfect units)"},{"q":"He hasn't studied yet, ___?","o":["has he","hasn't he","did he"],"a":0,"w":"السؤال المذيّل بياخد عكس الفعل المساعد: hasn't → has he.","src":"Murphy – English Grammar in Use (Present perfect units)"}]},"3":{"name":"المستوى ٣ — صعب","sub":"اختَر الصح في الحالات اللي بتتلخبط","qs":[{"q":"He has ___ to London and he's still there.","o":["gone","been","went"],"a":0,"w":"has gone = راح ولسه هناك. has been = راح ورجع.","src":"Cambridge Grammar – Present perfect"},{"q":"I have ___ to London twice.","o":["been","gone","went"],"a":0,"w":"twice يعني رحت ورجعت → have been.","src":"Cambridge Grammar – Present perfect"},{"q":"She has been learning English ___ two years.","o":["for","since","from"],"a":0,"w":"for + مدة (two years)، و since للبداية بس.","src":"British Council – Present perfect"},{"q":"We ___ each other for over ten years.","o":["have known","know","knew"],"a":0,"w":"for over ten years ومستمرة لحد الآن → مضارع تام، و know من الأفعال اللي مبتاخدش ing.","src":"Murphy – English Grammar in Use (Present perfect units)"},{"q":"فيه غلط في: “I have seen him yesterday” — الصح إيه؟","o":["I saw him yesterday","I have saw him yesterday","I seen him yesterday"],"a":0,"w":"yesterday وقت ماضي محدد، فمينفعش مع المضارع التام → ماضي بسيط.","src":"Cambridge Grammar – Present perfect: typical errors"},{"q":"فيه غلط في: “She has went home” — الصح إيه؟","o":["She has gone home","She has goed home","She has go home"],"a":0,"w":"التصريف التالت لـ go هو gone مش went.","src":"Cambridge Grammar – Present perfect: typical errors"},{"q":"He has been to Paris, ___?","o":["hasn't he","has he","didn't he"],"a":0,"w":"الفعل المساعد has، فالسؤال المذيّل بيبقى hasn't he.","src":"Murphy – English Grammar in Use (Present perfect units)"},{"q":"He ___ here since 8 o'clock and he's still working.","o":["has been","is","was"],"a":0,"w":"since 8 o'clock + لسه شغال → مضارع تام has been.","src":"British Council – Present perfect"},{"q":"I ___ this book for two weeks and I still haven't finished it.","o":["have been reading","have read","read"],"a":0,"w":"for two weeks والفعل مستمر → مضارع تام مستمر have been reading.","src":"Murphy – English Grammar in Use (Present perfect units)"},{"q":"She ___ in Cairo all her life.","o":["has lived","lives","is living"],"a":0,"w":"all her life فترة لحد الآن → مضارع تام.","src":"British Council – Present perfect"},{"q":"They ___ married for nearly fifty years.","o":["have been","are","were"],"a":0,"w":"for nearly fifty years ومستمرة لحد الآن → have been married.","src":"British Council – Present perfect"},{"q":"How long ___ you ___ your car?","o":["have / had","did / have","has / had"],"a":0,"w":"How long مع حاجة مستمرة لحد الآن → How long have you had.","src":"Murphy – English Grammar in Use (Present perfect units)"},{"q":"I haven't seen him ___ last Friday.","o":["since","for","ago"],"a":0,"w":"since + نقطة بداية (last Friday).","src":"Cambridge Grammar – Present perfect: typical errors"},{"q":"This is the best film I ___ ever ___.","o":["have / seen","had / seen","did / see"],"a":0,"w":"أفضل حاجة حصلت في حياتك → مضارع تام: the best film I have ever seen.","src":"Murphy – English Grammar in Use (Present perfect units)"},{"q":"I'll send you the file as soon as I ___ it.","o":["have finished","will finish","had finished"],"a":0,"w":"بعد as soon as بنستخدم المضارع التام للمستقبل، مش will.","src":"Cambridge Grammar – Present perfect"},{"q":"He ___ English for five years, but he still makes mistakes.","o":["has been studying","studies","studied"],"a":0,"w":"for five years ومستمر → مضارع تام مستمر has been studying.","src":"British Council – Present perfect"},{"q":"I have had this phone ___ 2021.","o":["since","for","from"],"a":0,"w":"since + سنة بداية (2021)، و for للمدة.","src":"Cambridge Grammar – Present perfect: typical errors"},{"q":"You look tired. ___ you ___ all night?","o":["Have / been working","Did / work","Are / working"],"a":0,"w":"النتيجة ظاهرة دلوقتي + مدة مستمرة → Have you been working.","src":"Murphy – English Grammar in Use (Present perfect units)"},{"q":"She has just ___ the room.","o":["left","leave","leaving"],"a":0,"w":"بعد has just بنستخدم التصريف التالت left.","src":"Murphy – English Grammar in Use (Present perfect units)"},{"q":"Nobody has ___ me about the change yet.","o":["told","tell","telling"],"a":0,"w":"has + التصريف التالت told، و yet في الآخر.","src":"British Council – Present perfect"}]}};
+  var best={};
+  try{ best=JSON.parse(localStorage.getItem('lg-pp-best-v2')||'{}'); }catch(e){ best={}; }
+  var host=document.getElementById('lgExam'), tabs=[].slice.call(document.querySelectorAll('.lg-tab'));
+  var lvl='1', st=null;
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function start(l){
+    lvl=l;
+    var set=LEVELS[l];
+    st={i:0, score:0, qs:shuffle(set.qs.map(function(q){
+      var opts=q.o.map(function(o,k){ return {t:o, right:k===q.a}; });
+      return {q:q.q, opts:shuffle(opts), why:q.w, src:q.src};
+    }))};
+    tabs.forEach(function(b){ var on=b.getAttribute('data-lvl')===l; b.classList.toggle('is-on',on); b.setAttribute('aria-selected',on?'true':'false'); });
+    render();
+  }
+  function render(){
+    var set=LEVELS[lvl], total=set.qs.length;
+    if(st.i>=total) return result();
+    var q=st.qs[st.i];
+    var html='<div class="lg-exam-head"><span>'+set.name+' · '+set.sub+'</span><span>س <b>'+arNum(st.i+1)+'</b> من '+arNum(total)+'</span></div>';
+    html+='<p class="lg-q"><span class="en">'+q.q+'</span></p><div class="lg-opts">';
+    q.opts.forEach(function(o,k){
+      html+='<button class="lg-opt" type="button" data-k="'+k+'"><span class="en">'+o.t+'</span><span class="lg-mark"></span></button>';
+    });
+    html+='</div><div id="lgAfter"></div>';
+    host.innerHTML=html;
+    [].slice.call(host.querySelectorAll('.lg-opt')).forEach(function(b){
+      b.addEventListener('click',function(){ answer(parseInt(b.getAttribute('data-k'),10)); });
+    });
+  }
+  function answer(k){
+    var q=st.qs[st.i];
+    var btns=[].slice.call(host.querySelectorAll('.lg-opt'));
+    if(btns[0].disabled) return;
+    btns.forEach(function(b,i){
+      b.disabled=true;
+      var o=q.opts[i];
+      if(o.right){ b.classList.add('is-right'); b.querySelector('.lg-mark').textContent='✓'; }
+      else if(i===k){ b.classList.add('is-wrong'); b.querySelector('.lg-mark').textContent='✕'; }
+    });
+    if(q.opts[k].right) st.score++;
+    var after=document.getElementById('lgAfter');
+    var last=st.i===st.qs.length-1;
+    after.innerHTML='<p class="lg-why">'+(q.opts[k].right?'صح — ':'غلط — ')+q.why+'</p>'+
+      (q.src?'<p class="lg-src">المصدر: '+q.src+'</p>':'')+
+      '<button class="btn btn-primary btn-sm lg-next" type="button" id="lgNext">'+(last?'شوف النتيجة':'السؤال اللي بعده')+'</button>';
+    document.getElementById('lgNext').addEventListener('click',function(){ st.i++; render(); });
+    document.getElementById('lgNext').focus();
+  }
+  function result(){
+    var set=LEVELS[lvl], total=set.qs.length, s=st.score;
+    var prev=best[lvl]; if(prev===undefined||s>prev){ best[lvl]=s; try{ localStorage.setItem('lg-pp-best-v2',JSON.stringify(best)); }catch(e){} }
+    var msg = s===total?'كامل — ماشاء الله.':(s>=total-1?'قريب جدًا.':(s>=total/2?'تمام، محتاج مراجعة صغيرة.':'راجع القاعدة تاني وجرب.'));
+    host.innerHTML='<div class="lg-exam-head"><span>'+set.name+'</span><span>النتيجة</span></div>'+
+      '<div class="lg-res"><div class="lg-res-num">'+arNum(s)+' من '+arNum(total)+'</div>'+
+      '<div class="lg-res-lbl">'+msg+'</div>'+
+      '<div class="lg-res-best">أحسن نتيجة ليك في المستوى ده: '+arNum(best[lvl])+' من '+arNum(total)+'</div>'+
+      '<button class="btn btn-primary btn-sm" type="button" id="lgAgain">جرّب تاني</button></div>';
+    document.getElementById('lgAgain').addEventListener('click',function(){ start(lvl); });
+  }
+  tabs.forEach(function(b){ b.addEventListener('click',function(){ start(b.getAttribute('data-lvl')); }); });
+  start('1');
+
+})();
+</script>
+
+</body>
+</html>
