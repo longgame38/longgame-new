@@ -572,7 +572,7 @@ footer{margin:34px 0 0;padding:22px 0 0;border-top:1px solid var(--hair);text-al
     '8':{unit:'u2',part:'الوحدة كاملة',title:'مراجعة منهج البرمجة — الوحدة ٢',file:'unit2',poster:'assets/poster/12.jpg'},
     '9':{unit:'u3',part:'الوحدة كاملة',title:'مراجعة منهج البرمجة — الوحدة ٣',file:'unit3',poster:'assets/poster/19.jpg'},
     '10':{unit:'u4',part:'الوحدة كاملة',title:'مراجعة منهج البرمجة — الوحدة ٤',file:'unit4',poster:'assets/poster/26.jpg'},
-    '12':{unit:'ppfull',part:'الدرس الكامل',title:'الشرح الكامل — المضارع التام (٣٧ دقيقة)',file:'present_perfect_full',poster:'assets/poster/ppfull.jpg'},
+    '12':{unit:'ppfull',part:'',title:'الشرح الكامل — المضارع التام (٣٧ دقيقة)',file:'present_perfect_full',poster:'assets/poster/ppfull.jpg'},
     '11':{unit:'pp',part:'فيديو الدرس',title:'الخريطة الذهنية — المضارع التام',file:'pp_present_perfect',poster:'assets/poster/pp.jpg'}
   };
   var KEY='lg-watch-done';
@@ -608,7 +608,7 @@ footer{margin:34px 0 0;padding:22px 0 0;border-top:1px solid var(--hair);text-al
     player.source={type:'video',title:v.title,
       sources:[{src:VID_BASE+v.file+'.mp4',type:'video/mp4'}],
       poster:v.poster};
-    cap.textContent=v.part+' — '+v.title;
+    cap.textContent=(v.part?v.part+' — ':'')+v.title;
     partBtns();
     var prev=document.getElementById('lgPrev'), next=document.getElementById('lgNext');
     if(prev) prev.disabled=(curIdx===0);
